@@ -1,0 +1,9 @@
+import { NextRequest, NextResponse } from "next/server";
+import { eq } from "drizzle-orm";
+import { z } from "zod";
+import { getDb } from "@/db";
+import { users } from "@/db/schema";
+import { getUserForToken, SESSION_COOKIE } from "@/lib/auth";
+import { writeAudit } from "@/lib/audit";
+const schema = z.object({ role: z.enum(["admin", "cosigner", "renter"]).optional(), status: z.enum(["pending", "active", "suspended", "archived"]).optional() }).refine((value) => value.role || value.status, "Choose a role or status change.");
+export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) { const actor = await getUserForToken(request.cookies.get(SESSION_COOKIE)?.value); if (!actor || actor.role !== "super_admin") return NextResponse.json({ error: "Super administrator access required." }, { status: 403 }); const input = schema.safeParse(await request.json()); if (!input.success) return NextResponse.json({ error: "Invalid account update." }, { status: 400 }); const { id } = await params; if (id === actor.id) return NextResponse.json({ error: "Use a separate, controlled recovery procedure for your own super-admin account." }, { status: 409 }); const [before] = await getDb().select().from(users).where(eq(users.id, id)).limit(1); if (!before) return NextResponse.json({ error: "User not found." }, { status: 404 }); if (before.role === "super_admin") return NextResponse.json({ error: "Super-admin accounts cannot be changed through this general endpoint." }, { status: 409 }); const [user] = await getDb().update(users).set({ ...input.data, updatedAt: new Date() }).where(eq(users.id, id)).returning(); await writeAudit(request, { actorUserId: actor.id, action: "user.access_updated", entityType: "user", entityId: id, before: { role: before.role, status: before.status }, after: { role: user.role, status: user.status } }); return NextResponse.json({ user: { id, role: user.role, status: user.status } }); }

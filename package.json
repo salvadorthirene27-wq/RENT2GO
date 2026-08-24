@@ -1,0 +1,59 @@
+{
+  "name": "rent2go-vsme",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Rent2Go digital car rental, consigned vehicle, and tour platform for VSME Travel & Tours.",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "node --env-file=.env.local scripts/run-playwright.mjs",
+    "test:e2e:install": "node scripts/install-playwright.mjs",
+    "db:generate": "node --env-file=.env.local node_modules/drizzle-kit/bin.cjs generate",
+    "db:migrate": "node --env-file=.env.local node_modules/drizzle-kit/bin.cjs migrate",
+    "db:migrate:manual": "node --env-file=.env.local scripts/apply-pending-manual.mjs",
+    "db:migration:status": "node --env-file=.env.local scripts/db-migration-status.mjs",
+    "db:push": "node --env-file=.env.local node_modules/drizzle-kit/bin.cjs push",
+    "db:seed": "node --env-file=.env.local --import tsx db/seed.ts",
+    "db:seed:demo": "node --env-file=.env.local --import tsx db/demo-seed.ts",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "security:validate-env": "node --env-file=.env.local --import tsx scripts/validate-production-env.ts",
+    "backup:verify": "node --env-file=.env.local scripts/verify-neon-restore.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1115.0",
+    "@aws-sdk/s3-request-presigner": "3.1115.0",
+    "@neondatabase/serverless": "1.1.0",
+    "bcryptjs": "3.0.3",
+    "drizzle-orm": "0.45.2",
+    "jose": "6.2.9",
+    "lucide-react": "1.33.0",
+    "next": "16.3.2",
+    "pdf-lib": "1.17.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "server-only": "0.0.1",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@types/node": "24.12.0",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "drizzle-kit": "0.31.10",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.3.2",
+    "tsx": "4.23.12",
+    "typescript": "5.9.3",
+    "vitest": "4.1.11"
+  },
+  "packageManager": "pnpm@10.15.1"
+}

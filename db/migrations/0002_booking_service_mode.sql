@@ -1,0 +1,1 @@
+ALTER TABLE "bookings" ADD COLUMN "service_mode" varchar(30) DEFAULT 'self_drive' NOT NULL;
