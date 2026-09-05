@@ -38,5 +38,3 @@ function sqlOverlap(startDate: string, endDate: string) {
 import { gte, lte } from "drizzle-orm";
 function lteDate(endDate: string) { return lte(bookings.startDate, endDate); }
 function gteDate(startDate: string) { return gte(bookings.endDate, startDate); }
-
-\n

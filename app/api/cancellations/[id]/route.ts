@@ -39,5 +39,3 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
   await createNotification({ userId: row.booking.renterId, category: input.data.status === "approved" && refundId ? "payment" : "booking", title: `Cancellation ${input.data.status}`, message: input.data.status === "approved" ? `${row.booking.reference} was cancelled.${refundId ? " The approved refund is ready for provider submission." : " No provider refund is due."}` : `The cancellation request for ${row.booking.reference} was not approved: ${input.data.notes}`, href: `/dashboard/renter/bookings/${row.booking.id}`, entityType: "cancellation_request", entityId: id, dedupeKey: `cancellation:${id}:${input.data.status}` });
   return NextResponse.json({ cancellation: { id, status: decided.status, refundId } });
 }
-
-\n

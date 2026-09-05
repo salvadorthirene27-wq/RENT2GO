@@ -26,5 +26,3 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Verification email could not be sent." }, { status: 503 });
   }
 }
-
-\n

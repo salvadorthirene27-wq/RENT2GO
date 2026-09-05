@@ -16,5 +16,3 @@ export function calculateCancellationRefund(input: { policy: CancellationPolicy;
   const paidServiceCents = Math.min(input.paidAmountCents, Math.max(0, input.serviceAmountCents)); const depositPaidCents = Math.min(Math.max(0, input.paidAmountCents - paidServiceCents), input.securityDepositCents); const serviceRefundCents = Math.round(paidServiceCents * serviceRefundBasisPoints / 10_000); const depositRefundCents = input.policy.refundSecurityDepositBeforeRelease ? depositPaidCents : 0;
   return { refundableAmountCents: Math.min(input.paidAmountCents, serviceRefundCents + depositRefundCents), noticeHours, serviceRefundBasisPoints, depositRefundCents };
 }
-
-\n

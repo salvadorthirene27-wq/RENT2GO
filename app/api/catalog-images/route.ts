@@ -37,5 +37,3 @@ export async function POST(request: NextRequest) {
 }
 
 function mediaPath(key: string) { return `/api/media/catalog/${key.split("/").map(encodeURIComponent).join("/")}`; }
-
-\n

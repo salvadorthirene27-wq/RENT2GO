@@ -37,5 +37,3 @@ export function verifyResendWebhook(rawBody: string, headers: Headers, now = Dat
   });
   return valid ? { valid: true, eventId: id } as const : { valid: false, reason: "Webhook signature is invalid." } as const;
 }
-
-\n

@@ -36,5 +36,3 @@ export async function recordHandoverEvent(input: {
   const [event] = await getDb().insert(bookingHandoverEvents).values({ ...input, actorUserId: input.actorUserId || null, conditionReportId: input.conditionReportId || null, occurredAt: input.occurredAt || new Date() }).returning();
   return event;
 }
-
-\n

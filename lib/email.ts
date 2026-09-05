@@ -29,5 +29,3 @@ export async function sendEmail(input: { to: string; subject: string; html: stri
 }
 
 export function escapeHtml(value: string) { return value.replace(/[&<>'"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#039;", '"': "&quot;" })[character]!); }
-
-\n

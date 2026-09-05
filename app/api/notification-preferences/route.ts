@@ -19,5 +19,3 @@ export async function PATCH(request: NextRequest) {
   await writeAudit(request, { actorUserId: user.id, action: "notifications.preferences_updated", entityType: "user", entityId: user.id, after: { ...input.data, emailCategories: selected } });
   return NextResponse.json({ saved: true });
 }
-
-\n

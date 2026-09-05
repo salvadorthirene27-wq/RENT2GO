@@ -21,5 +21,3 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   await writeAudit(request, { actorUserId: user.id, action: "booking.internal_note_added", entityType: "booking", entityId: id, after: { commentId: comment.id } });
   return NextResponse.json({ comment: { id: comment.id, createdAt: comment.createdAt } }, { status: 201 });
 }
-
-\n

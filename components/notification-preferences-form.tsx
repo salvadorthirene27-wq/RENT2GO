@@ -13,5 +13,3 @@ export function NotificationPreferencesForm({ initial }: { initial: { emailEnabl
   }
   return <form className="review-form" onSubmit={submit}><label className="consent"><input name="emailEnabled" type="checkbox" defaultChecked={initial.emailEnabled} /><span>Send transactional email in addition to in-app notifications.</span></label><fieldset className="preference-grid"><legend>Email categories</legend>{categories.map((category) => <label className="consent" key={category}><input name={category} type="checkbox" defaultChecked={initial.emailCategories.includes(category)} /><span>{category[0].toUpperCase() + category.slice(1)} updates</span></label>)}</fieldset><p className="form-note">Security and account-recovery email cannot be disabled here.</p>{error ? <p className="form-error">{error}</p> : null}{message ? <p className="form-success">{message}</p> : null}<button className="button button--primary button--small" disabled={loading}>{loading ? "Saving…" : "Save preferences"}</button></form>;
 }
-
-\n

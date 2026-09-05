@@ -12,5 +12,3 @@ describe("document OCR extraction", () => {
     expect(assessOcrResult("A".repeat(80), 42, fields, new Date("2026-01-01T00:00:00Z")).flags).toEqual(expect.arrayContaining(["low_confidence", "expired_document"]));
   });
 });
-
-\n

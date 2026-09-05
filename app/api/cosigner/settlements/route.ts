@@ -23,5 +23,3 @@ export async function GET(request: NextRequest) {
   y -= 10; const total = rows.reduce((sum, row) => sum + row.amountCents, 0); draw(`Net ledger total: PHP ${(total / 100).toFixed(2)}`, 11, true); draw("Generated from recorded Rent2Go ledger entries. Review against payout references before approval.", 8);
   const bytes = await document.save(); const body = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer; return new NextResponse(body, { headers: { "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${filename}.pdf"`, "Cache-Control": "private, no-store" } });
 }
-
-\n

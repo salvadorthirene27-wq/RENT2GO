@@ -7,5 +7,3 @@ export function schedulesOverlap(left: Pick<DriverSchedule, "startDate" | "endDa
 export function findDriverConflict(candidate: Pick<DriverSchedule, "bookingId" | "startDate" | "endDate">, schedules: DriverSchedule[]) {
   return schedules.find((schedule) => schedule.bookingId !== candidate.bookingId && !["cancelled", "rejected", "completed"].includes(schedule.status) && schedulesOverlap(candidate, schedule));
 }
-
-\n
